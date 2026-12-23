@@ -121,21 +121,48 @@ html.touch #joinFriend input {
 	user-select: text;
 }
 
-#stickBase {
+#touchPad,
+#touchEditor {
 	position: fixed;
 	z-index: 150;
-	box-sizing: border-box;
-	border: 3px solid #8A8A8A;
-	border-radius: 50%;
-	background-color: #26282B; /* solid, to cover the W A S D buttons */
+	inset: 0px;
 	touch-action: none;
+	-webkit-tap-highlight-color: transparent;
 }
 
-#stickBase[hidden] {
+#touchEditor {
+	z-index: 210;
+	background-color: rgba(0, 0, 0, 0.75);
+}
+
+#touchPad [hidden],
+#touchPad[hidden],
+#touchEditor[hidden],
+#touchEdit[hidden],
+#touchChest[hidden],
+#touchChest [hidden],
+#touchGear[hidden],
+#touchBox[hidden] {
 	display: none;
 }
 
-#stickBase.held {
+#stickBase,
+.touchButton {
+	position: absolute;
+	box-sizing: border-box;
+	opacity: var(--touch-solid, 0.7);
+	border: 2px solid rgba(255, 255, 255, 0.75);
+	background-color: rgba(20, 22, 25, 0.55);
+	touch-action: none;
+}
+
+#stickBase {
+	border-radius: 50%;
+}
+
+#stickBase.held,
+.touchButton.held {
+	opacity: 1;
 	border-color: white;
 }
 
@@ -146,13 +173,221 @@ html.touch #joinFriend input {
 #stickKnob {
 	position: absolute;
 	inset: 0px;
-	width: 46%;
-	height: 46%;
+	width: 44%;
+	height: 44%;
 	margin: auto;
 	border-radius: 50%;
 	background-color: #E6E6E6;
-	box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.5);
 	pointer-events: none;
+}
+
+.touchButton {
+	border-radius: 22%;
+	color: white;
+}
+
+.touchButton.held {
+	background-color: rgba(255, 255, 255, 0.45);
+}
+
+.touchButton.on {
+	opacity: 1;
+	border-color: #7CFC6A;
+	background-color: rgba(40, 110, 40, 0.75);
+}
+
+.touchButton svg {
+	display: block;
+	width: 58%;
+	height: 58%;
+	margin: 21%;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2.4;
+	stroke-linejoin: round;
+	stroke-linecap: round;
+	pointer-events: none;
+}
+
+#touchHotbar {
+	position: absolute;
+	bottom: 0px;
+}
+
+#touchMore,
+#touchChestBar,
+#touchEdit {
+	position: absolute;
+	display: flex;
+	gap: 6px;
+}
+
+#touchMore {
+	right: 10px;
+	flex-direction: column;
+	width: 150px;
+}
+
+#touchMore button,
+#touchChestBar button,
+#touchEdit button,
+#touchBox button,
+#touchGear {
+	min-height: 38px;
+	padding: 4px 12px;
+	border: 2px solid black;
+	border-radius: 0px;
+	background-color: #6F6F6F;
+	box-shadow: inset 2px 2px 0px #A8A8A8, inset -2px -2px 0px #565656;
+	color: white;
+	font: bold 13px "Courier New", monospace;
+	text-shadow: 1px 1px 0px #3F3F3F;
+	touch-action: manipulation;
+}
+
+#touchMore button:active,
+#touchChestBar button:active,
+#touchEdit button:active,
+#touchBox button:active,
+#touchGear:active {
+	background-color: #7E88BF;
+}
+
+#touchCatch {
+	position: fixed;
+	z-index: 150;
+	inset: 0px;
+	touch-action: none;
+}
+
+#touchChestBar {
+	position: fixed;
+	z-index: 151;
+	top: 10px;
+	right: 10px;
+	flex-direction: column;
+	width: 84px;
+}
+
+#touchChestBar button {
+	min-height: 46px;
+	padding: 4px;
+}
+
+#touchChestBar button[aria-pressed="true"] {
+	background-color: #3F7F3F;
+	color: #FFFFA0;
+}
+
+#touchChest.onlyClose #touchChestBar {
+	width: 46px;
+}
+
+#touchChest.onlyClose [aria-pressed] {
+	display: none;
+}
+
+#touchGear {
+	position: fixed;
+	z-index: 200;
+	left: 10px;
+	bottom: 10px;
+}
+
+#touchBox {
+	position: fixed;
+	z-index: 210;
+	inset: 0px;
+	display: flex;
+	padding: 8px;
+	overflow: auto;
+	background-color: rgba(0, 0, 0, 0.6);
+	color: white;
+	font: bold 13px "Courier New", monospace;
+	touch-action: pan-y;
+}
+
+#touchBox > div {
+	box-sizing: border-box;
+	width: 460px;
+	max-width: 100%;
+	margin: auto;
+	padding: 10px 16px;
+	border: 2px solid black;
+	background-color: #2E2E2E;
+	box-shadow: inset 2px 2px 0px #6A6A6A, inset -2px -2px 0px #1B1B1B;
+}
+
+#touchBox h2 {
+	margin: 0px 0px 4px;
+	font-size: 17px;
+	text-align: center;
+}
+
+#touchBox label {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-height: 34px;
+}
+
+#touchBox input[type="range"] {
+	flex: 1;
+	min-width: 60px;
+	height: 30px;
+	margin-left: auto;
+	max-width: 210px;
+	accent-color: #7CFC6A;
+}
+
+#touchBox output {
+	width: 44px;
+	text-align: right;
+}
+
+#touchBox input[type="checkbox"] {
+	width: 22px;
+	height: 22px;
+	margin: 0px;
+	accent-color: #3F9F3F;
+}
+
+#touchBox p {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 8px 0px 0px;
+}
+
+#touchBox p button {
+	flex: 1;
+}
+
+@media (max-height: 360px) {
+	#touchBox label {
+		min-height: 28px;
+	}
+
+	#touchBox > div {
+		padding: 6px 14px;
+	}
+
+	#touchBox p {
+		margin-top: 4px;
+	}
+}
+
+#touchEdit {
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	width: 280px;
+	color: white;
+	font: bold 14px "Courier New", monospace;
+	text-align: center;
 }
 
 /* Fullscreen button (computers) and invite code button */
