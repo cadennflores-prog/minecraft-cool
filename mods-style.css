@@ -781,3 +781,90 @@ html.touch #joinFriend input {
 		width: 170px;
 	}
 }
+
+/* ---- jar-mods.js: what will work from a .jar ---- */
+#jarCover {
+	position: fixed;
+	inset: 0px;
+	z-index: 2147483100;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background-color: rgba(0, 0, 0, 0.6);
+	color: white;
+	font: bold 15px/1.4 "Courier New", monospace;
+}
+
+#jarCover [hidden] {
+	display: none;
+}
+
+#jarBox {
+	box-sizing: border-box;
+	width: 520px;
+	max-width: calc(100% - 16px);
+	max-height: calc(100% - 12px);
+	overflow: auto;
+	padding: 14px 18px;
+	border: 2px solid black;
+	background-color: #262A36;
+}
+
+#jarBox h2 {
+	margin: 0px 0px 8px;
+	font-size: 19px;
+	line-height: 1.2;
+	overflow-wrap: anywhere;
+}
+
+#jarBox p {
+	margin: 0px 0px 8px;
+}
+
+#jarBox p.yes,
+#jarBox p.no {
+	padding-left: 20px;
+	text-indent: -20px;
+}
+
+#jarBox p.yes::before {
+	content: "\2713  ";
+	color: #7BE37B;
+}
+
+#jarBox p.no::before {
+	content: "\2717  ";
+	color: #FF9C9C;
+}
+
+#jarBox button {
+	min-height: 40px;
+	margin: 4px 8px 0px 0px;
+	padding: 6px 14px;
+	border: 2px solid black;
+	background-color: #6F6F6F;
+	color: white;
+	font: inherit;
+	cursor: pointer;
+}
+
+#jarBox button:focus-visible {
+	outline: 2px solid white;
+}
+
+@media (max-height: 440px) {
+	#jarBox {
+		width: 640px;
+		padding: 8px 14px;
+		font-size: 12px;
+	}
+
+	#jarBox h2 {
+		margin-bottom: 4px;
+		font-size: 16px;
+	}
+
+	#jarBox p {
+		margin-bottom: 4px;
+	}
+}

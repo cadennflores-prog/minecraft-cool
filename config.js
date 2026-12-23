@@ -10,6 +10,7 @@ window.ourMods = {
 	menuKey: "H", // this key opens and closes the game menu; "" turns it off
 	fullscreenButton: true, // computers only: fullscreen button, and Esc opens the menu instead of leaving fullscreen
 	smoothMouse: true, // computers only: stops the view jumping back when you look around fast; false = the old mouse
+	jarMods: true, // "Import mod" also takes normal .jar mods and brings over what a browser can use
 	joystick: true, // phones and tablets: false brings back the W A S D buttons
 	joinFriend: true, // the "Join a friend" box on the main menu
 	worldCutscene: true, // your worlds as planets in space, and flying to them; false brings back the normal list
